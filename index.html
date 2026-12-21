@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#54bcff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>구름토끼 점프</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#54bcff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="구름토끼"><title>구름토끼 점프</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#70d6ff;color:#243354;font-family:system-ui,sans-serif;font-weight:900;overflow:hidden}
@@ -143,6 +143,51 @@ dialog,dialog *,article,article *{touch-action:pan-y}
  #picker{padding:10px}
 }
 @media(max-height:520px) and (max-width:549px){#controls{top:calc(var(--edge) + 119px);bottom:auto;justify-content:flex-end}#tools,#live{margin-top:6px}}
+
+#intro{position:fixed;inset:0;z-index:9;background:linear-gradient(#279decbb,#65d9ff66 70%,#20547888);display:flex;align-items:center;justify-content:center;text-align:center;overflow:auto;padding:16px;touch-action:pan-y}
+#intro *{touch-action:pan-y}
+#intro .hero{position:relative;display:grid;justify-items:center;gap:clamp(10px,2vh,22px);margin:auto}
+#intro img{width:min(47vw,29dvh,222px);border-radius:29%;border:5px solid white;box-shadow:0 7px #253455,0 0 0 3px #253455;image-rendering:pixelated;transform:rotate(-5deg)}
+#intro .logo{font-size:clamp(32px,min(11vw,6.3dvh),60px);letter-spacing:-.075em;color:white;-webkit-text-stroke:7px #243354;paint-order:stroke fill;text-shadow:0 6px #243354;transform:rotate(-3deg);margin:0 0 6px}
+#intro .badge{border-radius:20px;background:#253455;color:white;padding:7px 16px;font-size:14px}
+#enter{background:#ffdf56;box-shadow:0 6px #253455,inset 0 -6px #edaa26;width:235px;height:60px;font-size:22px}
+#intro .row button{min-width:112px;font-size:15px}
+#offline{color:white;background:#244365;border-radius:18px;padding:5px 12px;font-size:12px}
+#download{width:100%;margin:8px 0}
+#helpApp{text-align:left}
+#helpApp p{font-size:15px;word-break:keep-all}
+#helpApp button{width:100%;margin:10px 0}
+#nativeInstall,#equip{background:#ffdc54}
+#picker{width:min(464px,96vw);padding:14px;overflow:auto}
+#picker header{margin:0 0 8px}
+#groups{margin-bottom:8px}
+#picker #roster{max-height:calc(90dvh - 285px);min-height:136px;gap:9px 7px}
+#picker #roster button{height:108px;position:relative;gap:2px;padding:4px 1px;font-size:13px;letter-spacing:-.4px}
+#picker #roster .icon{height:50px}
+#roster .grade{padding:1px 7px;border-radius:8px;color:#fff;background:var(--tone);font-size:10px}
+#roster .need{color:#253455;font-size:11px}
+#roster [data-lock=yes] .icon{filter:grayscale(.8);opacity:.68}
+#roster button[data-preview=yes]{outline:3px solid #f58e14;outline-offset:0}
+#sheet{background:#e3f1fc;border:2px solid #253455;border-radius:15px;padding:9px;display:grid;grid-template-columns:1fr auto;gap:4px 7px;align-items:center;margin:7px 0 4px}
+#sheet small{font-size:12px}
+#desc{font-size:14px;word-break:keep-all}
+#equip{min-width:72px;box-shadow:0 2px #253455;font-size:14px}
+#equip:disabled{background:#f7f8ff;color:#50617c}
+#progress{grid-column:1/-1;font-size:12px}
+#meter{height:6px;grid-column:1/-1;background:#bed8ec;border-radius:6px;overflow:hidden}
+#meter span{background:#108977;display:block;height:100%}
+@media(max-height:530px) and (min-width:560px){
+ #intro .hero{grid-template-columns:auto auto;gap:10px 24px}#intro img{grid-row:1/6;width:min(32vw,57dvh)}
+ #intro .logo{font-size:30px}#enter{height:47px}
+ #picker{width:94vw;max-width:760px}#picker #roster{max-height:46dvh;grid-template-columns:repeat(5,1fr)}#sheet{margin-top:4px}
+}
+main[inert]{visibility:hidden}
+#nextFriend{font-size:13px;color:#253455;background:#fffdf1;border:2px solid #253455;padding:5px 11px;border-radius:12px;margin-top:6px}
+#sheet #progress{font-size:12px;word-break:keep-all}
+#score{position:relative}
+#score:after{content:attr(data-stars);position:absolute;right:0;top:6px;color:#ffe05a;background:#253455;font-size:14px;letter-spacing:0;border-radius:12px;padding:6px 10px;text-shadow:none;-webkit-text-stroke:0}
+#roster .need{font-size:11px}
+@media(max-height:530px) and (min-width:560px){#intro img{grid-row:1/7}#intro .hero{gap:7px 22px}#intro .logo{margin-bottom:2px}#intro .badge{padding:4px 10px}#nextFriend{margin:0}}
 </style>
 <canvas></canvas><main><header><aside><svg viewBox="0 0 24 24" stroke="#8e521d" stroke-width="1.5" fill-rule="evenodd"><path fill="#ffce32" d="M6 3H2Q2 12 8 12L10 15V18H6V21H18V18H14V15L16 12Q22 12 22 3H18V2H6ZM6 5H4Q4 9 7 10ZM18 5H20Q20 9 17 10Z"/></svg>최고 <span id=best>0</span></aside><button id=closet aria-haspopup="dialog"><canvas class=icon width=16 height=18></canvas>캐릭터</button><button id=sound aria-label="소리 켜기 또는 끄기"><svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path id=waves fill=none stroke=currentColor stroke-width=2.5 d="M15 8Q20 12 15 16M18 4Q26 12 18 20"/></svg></button><button id=pause aria-label="일시 정지 및 도움말"><svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button></header>
 <div id=bar><div id=fill></div></div>
@@ -152,10 +197,10 @@ dialog,dialog *,article,article *{touch-action:pan-y}
 <div id=controls><div id=tip>키보드 ← 왼쪽 · → 오른쪽</div><button id=switch aria-label="터치 방식 변경"><svg viewBox="0 0 24 24"><path d="M2 7L8 1V5H21V9H8V13ZM22 17L16 23V19H3V15H16V11Z"/></svg>조작 변경</button></div>
 <nav aria-label="게임 조작"><button id=turn><svg viewBox="0 0 24 24"><path d="M11 2L1 10L11 18V13H14Q18 13 18 18V22H23V17Q23 8 15 8H11Z"/></svg>방향 전환</button><button id=go><svg viewBox="0 0 24 24"><path d="M2 12L12 2L22 12H16V22H8V12Z"/></svg>오르기</button></nav>
 <section hidden><article><h2></h2><p></p><div id=analysis hidden></div><button id=resume></button><button id=leave hidden>결과 보기</button></article></section></main>
-<dialog id=picker aria-labelledby=picktitle><header><h2 id=picktitle>함께 뛸 친구를 골라요</h2><button id=close aria-label="닫기">×</button></header><div id=groups><button aria-pressed="true">전체</button><button aria-pressed="false">사람</button><button aria-pressed="false">동물·로봇</button><button aria-pressed="false">신규 10</button></div><div id=roster></div></dialog>
+<dialog id=picker aria-labelledby=picktitle><header><h2 id=picktitle>함께 뛸 친구를 골라요</h2><button id=close aria-label="닫기">×</button></header><div id=groups><button aria-pressed="true">전체</button><button aria-pressed="false">사람</button><button aria-pressed="false">동물·로봇</button><button aria-pressed="false">신규 10</button></div><div id=sheet><div id=desc></div><button id=equip>선택</button><div id=progress></div><div id=meter><span></span></div></div><div id=roster></div></dialog>
 <dialog id=menu aria-labelledby=mtitle>
 <header><h2 id=mtitle></h2><button id=dismiss aria-label="닫기">✕</button></header>
-<div id=setup>
+<div id=setup><button id=download>앱 설치 · 오프라인 상태</button>
 <div class=row><button id=challenge>시간 도전</button><button id=practice>무제한 연습</button></div>
 <label for=seconds>시작 시간 <output id=duration></output></label>
 <input id=seconds type=range min=2 max=12 step=0.1>
@@ -165,8 +210,20 @@ dialog,dialog *,article,article *{touch-action:pan-y}
 <small>배속을 높이면 점프 동작이 빨라지고 연속 입력 사이의 간격이 짧아져요.</small>
 <div class=row style="margin-top:18px"><button id=slow>여유롭게</button><button id=normal>기본</button><button id=fast>빠르게</button></div>
 <button class=primary id=apply>적용하기</button></div>
-<div id=quests hidden><small>두 모드 모두 미션에 도전할 수 있어요. 순서대로 달성하고 원하는 점프 효과를 골라 보세요.</small><div id=list></div><button id=plain class=primary>기본 효과</button></div></dialog>
-<script>
+<div id=quests hidden><small>계단마다 별 1개를 받아요. 연습에서도 별을 모을 수 있어요. 시간 회복과 실수 방어는 시간 도전에서 적용돼요.</small><small>두 모드 모두 미션에 도전할 수 있어요. 순서대로 달성하고 원하는 점프 효과를 골라 보세요.</small><div id=list></div><button id=plain class=primary>기본 효과</button></div></dialog>
+<div id=intro><div class=hero>
+<img src="./icon-512.png" alt="빨간 목도리를 두른 구름토끼">
+<div class=logo>구름토끼 <b>점프!</b></div>
+<div id=badge class=badge></div><div id=nextFriend></div>
+<button id=enter>게임 시작 ▶</button>
+<div class=row><button id=album>친구 도감</button><button id=install>앱 설치</button></div>
+<div id=offline role=status>오프라인 준비 중…</div>
+</div></div>
+<dialog id=helpApp aria-labelledby=appTitle><h2 id=appTitle>구름토끼를 홈 화면에</h2>
+<p id=how></p><button id=nativeInstall hidden>앱 설치하기</button>
+<small id=info></small><p>처음에는 인터넷에 연결해 주세요. 설치 후 앱을 한 번 열고 ‘오프라인 준비 완료’를 확인하면 연결 없이도 놀 수 있어요.</p>
+<small>기록과 친구는 이 기기의 브라우저 또는 설치한 앱에 저장돼요. 사이트 데이터를 지우면 기록도 사라져요.</small>
+<button id=appClose>닫기</button></dialog><script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),panel=$('section'),ink='#253455'
 let w,h,u,n,dir,path,time,state,old,cam,stamp,record=0,audio,muted=false,fx=[],cause,from,last=performance.now()
 
@@ -179,6 +236,47 @@ try{
  save.best.standard=Math.max(save.best.standard||0,Number(localStorage.bunnyBest)||0)
 }catch{}
 let stats,draft,noticeUntil=0
+const intro=$('#intro'),help=$('#helpApp')
+let installEvent,offlineText='오프라인 준비 중…'
+function offlineStatus(msg){offlineText=msg;$('#offline').textContent=$('#info').textContent=msg}
+function standalone(){return window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone}
+function appHelp(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ $('#nativeInstall').hidden=!installEvent||standalone()
+ $('#how').textContent=standalone()?'이미 앱으로 실행 중이에요.':ios?'Safari에서 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.':installEvent?'아래 버튼을 눌러 구름토끼를 설치하세요.':'Chrome 또는 Edge의 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요. 메뉴가 없다면 Safari나 Chrome에서 게임 주소를 직접 열어 주세요.'
+ $('#info').textContent=offlineText
+ if(!help.open)help.showModal()
+}
+$('#install').onclick=$('#download').onclick=appHelp
+$('#appClose').onclick=()=>help.close()
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;if(help.open)appHelp()})
+$('#nativeInstall').onclick=async()=>{if(!installEvent)return;const evt=installEvent;installEvent=null;$('#nativeInstall').hidden=true;try{await evt.prompt();await evt.userChoice}catch{}}
+window.addEventListener('appinstalled',()=>{$('#how').textContent='설치가 완료됐어요!';$('#nativeInstall').hidden=true})
+if(standalone())$('#install').textContent='앱 정보'
+async function cacheReady(){
+ if(!('serviceWorker' in navigator)){offlineStatus('이 환경에서는 온라인으로만 실행돼요');return}
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+  const ready=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,20000))])
+  const check=async()=>{
+   const names=(await caches.keys()).filter(k=>k.startsWith('cloud-bunny-shell-'))
+   for(const name of names){
+    const c=await caches.open(name)
+    const files=await Promise.all(['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(f=>c.match(new URL(f,ready.scope).href)))
+    if(files.every(Boolean)){offlineStatus('✓ 오프라인 준비 완료');return}
+   }
+   offlineStatus('오프라인 준비 중 · 온라인에서 다시 열어 주세요')
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',check)
+  await check()
+ }catch{offlineStatus('오프라인 준비 실패 · 연결 후 다시 열어 주세요')}
+}
+cacheReady()
+function enterGame(){intro.hidden=true;$('main').inert=false;last=performance.now()}
+$('main').inert=true
+$('#enter').onclick=enterGame
+$('#album').onclick=()=>{$('#closet').onclick()}
+
 const missions=[
  ['첫 발걸음','누적 10계단',10,'햇살',['#ffdd31','#fff5a3']],
  ['리듬 타기','12콤보',12,'벚꽃',['#ff609a','#ffd4ed']],
@@ -250,8 +348,8 @@ function report(){
  $('#analysis').innerHTML=labelMode()+' · '+speed()+'배속 · 당근 '+Math.floor(n/10)+'개<div class=stats>'+cells.map(([a,b])=>'<div><small>'+a+'</small>'+b+'</div>').join('')+'</div>'+
  (stats.awards.length?'<strong>새 보상 · '+stats.awards.join(', ')+'</strong><br>':'')+
  (count?'<details id=history><summary>실수한 계단 보기 ('+count+')</summary>'+entries+'</details>':n?'방향 실수 없이 올랐어요!':'아직 점프 기록이 없어요.')+
- '<small>0.8초 안에 연속으로 오르면 콤보가 이어져요.</small>'
- $('#analysis').hidden=false;$('article').scrollTop=0
+ '<small>'+comboLimit()+'초 안에 연속으로 오르면 콤보가 이어져요.</small>'
+ $('#analysis').innerHTML='<strong>★ +'+stats.gain+' · 보유 '+save.stars+'</strong><br>'+(stats.unlocked.length?'새 친구 · '+stats.unlocked.join(', ')+'<br>':'')+$('#analysis').innerHTML;$('#analysis').hidden=false;$('article').scrollTop=0
 }
 function finishRun(){
  if(state!=='play'&&!(state==='pause'&&old==='play'))return
@@ -263,12 +361,12 @@ function size(){w=c.clientWidth||innerWidth;h=c.clientHeight||innerHeight;let d=
 size();onresize=size;window.visualViewport?.addEventListener('resize',size)
 function extend(){while(path.length<n+30){let x=path.at(-1),d=x-path.at(-2);if(Math.abs(x+d)>2||Math.random()<.33+Math.min(.18,n/500))d=-d;path.push(x+d)}}
 function reset(){
- stats={combo:0,max:0,elapsed:0,prev:-2,errors:[],awards:[]};noticeUntil=0
+ stats={turns:0,gain:0,unlocked:[],freeze:0,blocks:0,reboot:false,combo:0,max:0,elapsed:0,prev:-2,errors:[],awards:[]};noticeUntil=0
  record=save.best[keyFor()]||0
  $('#config').textContent='설정 · '+labelMode()+' · '+speed()+'배'
  $('#tasks').textContent='★ 미션 '+save.stage+'/4'
  $('#bar').hidden=config.practice;updateHud()
- n=0;time=1;dir=1;path=[0,1,0,-1,-2,-1,0,1,0,-1,-2,-1];extend();state='ready';cam=0;stamp=-1000;fx=[];$('#best').textContent=record;$('#score').textContent=0}
+ n=0;time=1;dir=1;path=[0,1,0,-1,-2,-1,0,1,0,-1,-2,-1];extend();state='ready';cam=0;stamp=-1000;fx=[];$('#best').textContent=record;$('#score').textContent=0;$('#score').setAttribute('data-stars','★ '+(save.stars??save.total))}
 reset()
 function beep(f,d=.09){if(muted)return;try{audio??=new AudioContext();audio.resume();let a=audio.createOscillator(),v=audio.createGain();a.type='triangle';a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(f*1.4,audio.currentTime+d);v.gain.value=.17;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);a.connect(v).connect(audio.destination);a.start();a.stop(audio.currentTime+d)}catch{}}
 function dialog(title,body,label){$('#analysis').hidden=true;$('#leave').hidden=state!=='pause'||old!=='play';$('h2').textContent=title;$('p').innerHTML=body;$('#resume').textContent=label;panel.hidden=false}
@@ -289,7 +387,7 @@ $('#switch').onclick=()=>{
  clearInputs();direct=!direct;paintControls();beep(570)
  try{localStorage.bunnyControls=direct?'arrows':'classic'}catch{}
 }
-function stop(){if(!['ready','play'].includes(state))return;clearInputs();old=state;state='pause';dialog('잠깐 쉬어요','키보드 · ← 왼쪽 계단 / → 오른쪽 계단<br>'+(direct?'터치 · 다음 계단이 있는 쪽을 누르세요.<br>첫 계단은 오른쪽이에요.':'오르기 · 보는 쪽으로 한 칸<br>방향 전환 · 반대로 돌아 한 칸<br>두 버튼을 함께 누르면 오르기 → 방향 전환')+'<br>시작 화면에서 조작을 바꿀 수 있어요.<br>0.8초 안에 이어 뛰면 콤보가 쌓여요!','계속하기')}
+function stop(){if(!['ready','play'].includes(state))return;clearInputs();old=state;state='pause';dialog('잠깐 쉬어요','키보드 · ← 왼쪽 계단 / → 오른쪽 계단<br>'+(direct?'터치 · 다음 계단이 있는 쪽을 누르세요.<br>첫 계단은 오른쪽이에요.':'오르기 · 보는 쪽으로 한 칸<br>방향 전환 · 반대로 돌아 한 칸<br>두 버튼을 함께 누르면 오르기 → 방향 전환')+'<br>시작 화면에서 조작을 바꿀 수 있어요.<br>'+comboLimit()+'초 안에 이어 뛰면 콤보가 쌓여요!','계속하기')}
 function lose(reason){clearInputs();state='end';cause=reason;stamp=performance.now();beep(130,.32);setTimeout(()=>{dialog(cause,'','다시 도전');report()},440)}
 function hop(turn,direction){
 if(state==='ready'&&turn){stop();return}
@@ -299,13 +397,14 @@ if(path[n]+dir!==path[n+1]){
  const want=path[n+1]>path[n]?'오른쪽':'왼쪽'
  stats.errors.push({step:n+1,got:dir===1?'오른쪽':'왼쪽',want,sec:stats.elapsed.toFixed(1)})
  stats.combo=0;stats.prev=-2;updateHud()
+ if(protect()){dir=prior;clearInputs();beep(480);return}
  if(!config.practice)return lose('발을 헛디뎠어요!')
  dir=prior;clearInputs();beep(145);flash('다시 해봐요 · '+want+(want==='오른쪽'?' →':' ←'));return
 }
-stats.combo=stats.elapsed-stats.prev<=.8?stats.combo+1:1
+stats.combo=stats.elapsed-stats.prev<=comboLimit()?stats.combo+1:1
 stats.max=Math.max(stats.max,stats.combo);stats.prev=stats.elapsed;updateHud()
 
-from=cam;stamp=performance.now();n++;extend();advance();time=Math.min(1,time+(n%10===0?.44:.17));beep(n%10?390+45*(n%8):990)
+from=cam;stamp=performance.now();n++;extend();advance();skill(dir!==prior);time=Math.min(1,time+(n%10===0?.44:.17));beep(n%10?390+45*(n%8):990)
 for(let i=0;i<10;i++)fx.push([path[n-1]*54,n-1,Math.random()*140-70,-Math.random()*130,0,trailColor(i)])
 $('#score').textContent=n;if(n>record){record=n;$('#best').textContent=n;save.best[keyFor()]=n;if(keyFor()==='standard')try{localStorage.bunnyBest=n}catch{}}persist()
 }
@@ -366,7 +465,7 @@ $('#sound').onclick=()=>{muted=!muted;$('#waves').setAttribute('d',muted?'M15 9L
 $('#pause').onclick=stop
 $('#resume').onclick=()=>{panel.hidden=true;if(state==='pause')state=old;else reset();last=performance.now()}
 document.onvisibilitychange=()=>{if(document.hidden&&state==='play')stop()}
-onkeydown=e=>{if(picker.open||menu.open)return;if(e.repeat)return;if(e.key==='Escape'){if(state==='pause')$('#resume').click();else stop();return}if(!panel.hidden){if(e.code==='Space'){e.preventDefault();$('#resume').click()}return}
+onkeydown=e=>{if(picker.open||menu.open||help.open)return;if(!intro.hidden){if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();enterGame()}return;}if(e.repeat)return;if(e.key==='Escape'){if(state==='pause')$('#resume').click();else stop();return}if(!panel.hidden){if(e.code==='Space'){e.preventDefault();$('#resume').click()}return}
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
   e.preventDefault()
   if(state==='ready'||state==='play')queue.push({direction:e.code==='ArrowLeft'?-1:1,due:performance.now()})
@@ -443,12 +542,126 @@ friends.push(
 const picker=$('#picker'), roster=$('#roster')
 let selected=0,backState
 try{selected=Math.max(0,friends.findIndex(f=>f[0]===localStorage.bunnyFriend))}catch{}
+
+// 각 항목은 해금 별 수, 능력 이름, 설명 순서입니다.
+const abilities=[
+ [0,'당근 한입','당근을 먹으면 별 1개 추가'],
+ [10,'살금살금','방향을 바꾸면 시간 6% 추가'],
+ [30,'포근한 응원','5콤보마다 별 2개 추가'],
+ [70,'꿀단지','당근을 먹으면 시간 가득 회복'],
+ [110,'빙판 활주','직진할 때마다 시간 4% 추가'],
+ [20,'삐약 응원','매 판 첫 5계단은 별 2배'],
+ [45,'통통 점프','3계단마다 시간 9% 추가'],
+ [900,'용의 숨결','30계단마다 3초간 시간 정지'],
+ [600,'재부팅','시간이 다 되면 한 번 70% 회복'],
+ [60,'홈런','4번 방향을 바꿀 때마다 별 3개 추가'],
+ [90,'리본 매듭','콤보 연결 시간 1.15초'],
+ [170,'비트 타기','10콤보마다 별 6개 추가'],
+ [140,'보물 지도','15계단마다 별 8개 추가'],
+ [220,'가속 주행','5콤보부터 시간 소모 20% 감소'],
+ [1150,'마법 보호막','한 판에 방향 실수 1회 방어'],
+ [500,'무중력','첫 20계단은 시간 소모 절반'],
+ [270,'딸기 케이크','당근마다 별 4개 추가'],
+ [750,'황금 상자','25계단마다 별 20개 추가'],
+ [330,'정밀 조준','다음 계단 방향을 화살표로 표시'],
+ [410,'불꽃 질주','방향 전환 2회마다 별 1개 추가'],
+ [360,'대나무 간식','8계단마다 1초간 시간 정지'],
+ [1500,'별빛 파도','10콤보마다 2초간 시간 정지와 별 5개'],
+ [300,'밤의 눈','다음 두 계단에 순서 표시'],
+ [190,'느긋한 걸음','시간 소모 12% 감소'],
+ [2000,'벚꽃 소생','방향 실수 2회 방어, 방어할 때 시간 회복']
+]
+const tier=i=>abilities[i][0]>=900?3:abilities[i][0]>=300?2:abilities[i][0]>=90?1:0
+const grades=['일반','희귀','영웅','전설'],tones=['#436077','#1166a3','#7638b4','#ae4a0c']
+if(!Number.isFinite(save.stars)){save.stars=save.total||0;save.legacy=selected;persist()}
+const owned=i=>i===save.legacy||save.stars>=abilities[i][0]
+if(!owned(selected))selected=0
+const countOwned=()=>abilities.filter((_,i)=>owned(i)).length
+const comboLimit=()=>selected===10?1.15:.8
+function drain(){return selected===23 ? .88 : selected===15&&n<=20 ? .5 : selected===13&&stats.combo>=5 ? .8 : 1}
+function earn(amount){
+ const before=save.stars
+ save.stars+=amount;stats.gain+=amount;$('#score').setAttribute('data-stars','★ '+save.stars)
+ abilities.forEach(([goal],i)=>{
+  if(before<goal&&owned(i)&&i!==save.legacy){
+   const name=friends[i][0];stats.unlocked.push(name);flash('★ '+name+' 합류!');beep(1175)
+  }
+ })
+}
+function skill(changed){
+ let extra=0,seconds=0,energy=0
+ if(changed)stats.turns++
+ switch(selected){
+ case 0:if(n%10===0)extra=1;break
+ case 1:if(changed)energy=.06;break
+ case 2:if(stats.combo%5===0)extra=2;break
+ case 3:if(n%10===0)energy=1;break
+ case 4:if(!changed)energy=.04;break
+ case 5:if(n<=5)extra=1;break
+ case 6:if(n%3===0)energy=.09;break
+ case 7:if(n%30===0)seconds=3;break
+ case 9:if(changed&&stats.turns%4===0)extra=3;break
+ case 11:if(stats.combo%10===0)extra=6;break
+ case 12:if(n%15===0)extra=8;break
+ case 16:if(n%10===0)extra=4;break
+ case 17:if(n%25===0)extra=20;break
+ case 19:if(changed&&stats.turns%2===0)extra=1;break
+ case 20:if(n%8===0)seconds=1;break
+ case 21:if(stats.combo%10===0){extra=5;seconds=2}break
+ }
+ if(seconds&&!config.practice){stats.freeze=seconds;flash(abilities[selected][1]+' · '+seconds+'초 정지')}
+ if(extra>=3)flash(abilities[selected][1]+' · ★ +'+extra)
+ time=Math.min(1,time+energy)
+ earn(1+extra)
+}
+function protect(){
+ const max=selected===14?1:selected===24?2:0
+ if(config.practice||stats.blocks>=max)return false
+ stats.blocks++;if(selected===24)time=1
+ flash('실수 방어! · 남은 보호막 '+(max-stats.blocks));return true
+}
+function guide(x,y,i){
+ if(i<=n||i>n+2)return
+ if(selected===18&&i===n+1||selected===22){
+ g.save();g.font='900 20px system-ui';g.textAlign='center'
+ g.fillStyle=ink;g.fillRect(x-15,y-29,30,23);g.fillStyle='#ffed60'
+ g.fillText(selected===18?(path[i]>path[n]?'→':'←'):String(i-n),x,y-11);g.restore()
+ }
+}
+let preview=selected
+function showFriend(i){
+ preview=i
+ const [target,title,description]=abilities[i],name=friends[i][0]
+ $('#desc').innerHTML='<strong style="color:'+tones[tier(i)]+'">'+grades[tier(i)]+' · '+name+'</strong><br>'+title+'<small>'+description+'</small>'
+ $('#equip').disabled=!owned(i)
+ $('#equip').textContent=owned(i)?i===selected?'함께 뛰기':'선택':'잠김'
+ const next=abilities.map(([s],k)=>[s,k]).filter(([,k])=>!owned(k)).sort((a,b)=>a[0]-b[0])[0]
+ const goal=owned(i)?next?.[0]:target
+ $('#nextFriend').textContent=next?'계단마다 ★ 1개 · '+friends[next[1]][0]+'까지 '+(next[0]-save.stars)+'개':'모든 친구를 모았어요!';$('#progress').textContent='★ '+save.stars+' · '+(goal?(owned(i)?friends[next[1]][0]:name)+'까지 '+(goal-save.stars)+'개 남음':'모든 친구를 모았어요!')
+ $('#meter span').style.width=(goal?Math.min(100,100*save.stars/goal):100)+'%'
+ Array.from(roster.children).forEach((btn,k)=>btn.setAttribute('data-preview',String(k===i?'yes':'no')))
+}
+$('#equip').onclick=()=>{
+ if(!owned(preview))return
+ selected=preview;try{localStorage.bunnyFriend=friends[selected][0]}catch{}
+ refresh();beep(540+selected*30);picker.close()
+}
+function decorate(){
+ $('#picktitle').textContent='친구 도감 '+countOwned()+'/25'
+ $('#badge').textContent='★ '+save.stars+'  ·  친구 '+countOwned()+'/25  ·  '+friends[selected][0]
+ Array.from(roster.children).forEach((btn,i)=>{
+  btn.setAttribute('data-lock',owned(i)?'no':'yes')
+  const need=btn.lastChild
+  need.textContent=owned(i)?abilities[i][1]:'★ '+abilities[i][0]+' 필요'
+ })
+ showFriend(selected)
+}
 function portrait(canvas,rows){
  const ctx=canvas.getContext('2d')
  ctx.clearRect(0,0,16,18)
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(colors[v]){ctx.fillStyle=colors[v];ctx.fillRect(x,18-rows.length+y,1,1)}}))
 }
-function refresh(){
+function refresh(){decorate()
  portrait($('#closet canvas'),friends[selected][2])
  $('#closet').setAttribute('aria-label','캐릭터 선택, 현재 '+friends[selected][0])
  Array.from(roster.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===selected)))
@@ -456,8 +669,8 @@ function refresh(){
 friends.forEach(([name,bg,rows],i)=>{
  const btn=document.createElement('button'),img=document.createElement('canvas')
  img.width=16;img.height=18;img.className='icon';portrait(img,rows)
- btn.style.setProperty('--bg',bg);btn.append(img,name)
- btn.onclick=()=>{selected=i;try{localStorage.bunnyFriend=name}catch{}refresh();beep(540+i*42);picker.close()}
+ btn.style.order=abilities[i][0];btn.style.setProperty('--bg',bg);const grade=document.createElement('span'),need=document.createElement('span');grade.className='grade';grade.textContent=grades[tier(i)];btn.style.setProperty('--tone',tones[tier(i)]);need.className='need';btn.append(grade,img,name,need)
+ btn.onclick=()=>{if(preview===i&&owned(i))$('#equip').onclick();else showFriend(i)}
  roster.append(btn)
 })
 const groups=Array.from($('#groups').children)
@@ -465,13 +678,13 @@ function filterFriends(group){
  groups.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===group)))
  Array.from(roster.children).forEach((btn,i)=>btn.hidden=group===1?(i<originalCount||i>=humanEnd):group===2?(i>=originalCount&&i<humanEnd):group===3&&i<newStart)
  roster.classList?.toggle?.('people',group===1)
- roster.scrollTop=0
+ roster.scrollTop=0;showFriend(roster.children[selected].hidden?Array.from(roster.children).findIndex(b=>!b.hidden):selected)
 }
 groups.forEach((btn,i)=>btn.onclick=()=>filterFriends(i))
 refresh()
 $('#closet').onclick=()=>{
  if(!['ready','play'].includes(state))return
- clearInputs();backState=state;state='choose';filterFriends(0);picker.showModal();roster.children[selected].focus()
+ clearInputs();backState=state;state='choose';decorate();filterFriends(0);picker.showModal();roster.children[selected].focus();roster.children[selected].scrollIntoView?.({block:'nearest'})
 }
 $('#close').onclick=()=>picker.close()
 picker.onclose=()=>{state=backState;last=performance.now();if(document.hidden&&state==='play')stop()}
@@ -495,8 +708,8 @@ function frame(t){
 let dt=Math.max(0,Math.min(.1,(t-last)/1000));last=t
 if(state==='play'){
  stats.elapsed+=dt
- if(stats.elapsed-stats.prev>.8&&stats.combo){stats.combo=0;updateHud()}
- if(!config.practice)time-=dt*((config.seconds===4.3 ? 0.23 : 1/config.seconds)+Math.min(.54,n*.003)*4.3/config.seconds);if(time<=0){time=0;lose('시간이 다 됐어요!')}}
+ if(stats.elapsed-stats.prev>comboLimit()&&stats.combo){stats.combo=0;updateHud()}
+ if(stats.freeze>0)stats.freeze=Math.max(0,stats.freeze-dt);else if(!config.practice)time-=dt*drain()*((config.seconds===4.3 ? 0.23 : 1/config.seconds)+Math.min(.54,n*.003)*4.3/config.seconds);if(time<=0){if(selected===8&&!stats.reboot){stats.reboot=true;time=.7;flash('재부팅 · 시간 70% 회복')}else{time=0;lose('시간이 다 됐어요!')}}}
 let ready=state==='ready'||state==='choose'&&backState==='ready'||state==='pause'&&old==='ready'
 $('#tools').hidden=!ready;$('#live').hidden=ready;$('#flash').hidden=state!=='play'||t>noticeUntil
 $('h1').hidden=$('#controls').hidden=!ready;$('#score').hidden=ready;$('#fill').style.transform='scaleX('+time+')';$('#fill').style.background=time<.25?'#ff665b':''
@@ -506,8 +719,8 @@ const wide=h<=520&&w>=550
 const floor=h*(wide ? .715 : .636)
 const hud=(ready?$('h1'):$('#score')).getBoundingClientRect?.().bottom||0
 const limit=Math.max(hud+12,wide?106:0)
-sky(t);g.save();g.translate(w/2,floor);g.scale(u,u)
-for(let i=n+21;i>=Math.max(0,n-12);i--){let y=(cam-i)*38;if(i>n+2&&floor+y*u<limit)continue;tile(path[i]*54,y,i,t)}
+sky(t);if(!intro.hidden){requestAnimationFrame(frame);return}g.save();g.translate(w/2,floor);g.scale(u,u)
+for(let i=n+21;i>=Math.max(0,n-12);i--){let y=(cam-i)*38;if(i>n+2&&floor+y*u<limit)continue;tile(path[i]*54,y,i,t);guide(path[i]*54,y,i)}
 for(let f of fx){f[4]+=dt;box(f[0]+f[2]*f[4],(cam-f[1])*38+f[3]*f[4]+260*f[4]**2,5,5,f[5])}fx=fx.filter(f=>f[4]<.36)
 let x=path[n]*54;if(n&&!fall)x+=(path[n-1]-path[n])*54*(1-a)**2
 g.translate(x+dir*70*fall,-6-18*Math.sin(a*Math.PI)+fall*fall*500+(cam-n)*38);g.scale(dir,1);g.rotate(fall*2);g.scale(1,1+.025*Math.sin(t/190));const rows=friends[selected][2];sprite(rows,-32,-rows.length*4,4);g.restore();requestAnimationFrame(frame)}
