@@ -188,6 +188,34 @@ main[inert]{visibility:hidden}
 #score:after{content:attr(data-stars);position:absolute;right:0;top:6px;color:#ffe05a;background:#253455;font-size:14px;letter-spacing:0;border-radius:12px;padding:6px 10px;text-shadow:none;-webkit-text-stroke:0}
 #roster .need{font-size:11px}
 @media(max-height:530px) and (min-width:560px){#intro img{grid-row:1/7}#intro .hero{gap:7px 22px}#intro .logo{margin-bottom:2px}#intro .badge{padding:4px 10px}#nextFriend{margin:0}}
+
+#intro .hero{gap:clamp(8px,1.55dvh,15px)}
+#intro img{width:min(36vw,21dvh,178px)}
+#intro #nextFriend{margin-top:0}
+.pads{width:min(354px,92vw);color:#233454;text-align:center}
+.padTitle{font-size:15px;margin:0 0 7px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pads .choices button{display:grid;grid-template-rows:auto auto;gap:5px;width:100%;min-width:0;height:auto;background:#fffdf3;border:2px solid #253455;border-radius:15px;box-shadow:0 3px #253455;padding:9px 4px;justify-content:stretch;color:#243354;font-size:16px;letter-spacing:-.6px}
+.pads strong{color:inherit}
+.pads button[aria-pressed=true]{background:#ffdf56;box-shadow:0 3px #253455,inset 0 0 0 2px #fff0a7}
+.pads button[aria-pressed=true] strong:before{content:'✓ ';color:#126048}
+.pads span{display:flex;gap:4px}
+.pads i{background:#ffab96;flex:1;border-radius:7px;font-size:clamp(11px,3.15vw,13px);padding:5px 1px;font-style:normal;white-space:nowrap}
+.pads i+i{background:#ffcf48}
+.padHelp{font-size:13px;line-height:1.45;margin:10px auto 0;word-break:keep-all;white-space:pre-line}
+#intro .padHelp{border-radius:12px;padding:6px 8px;background:#ffffffdc}
+article .pads{width:100%;margin:12px auto 16px}
+article p{font-size:14px;margin:8px 0}
+@media(max-height:730px){#intro .hero{gap:8px}#intro img{width:15dvh}#intro .logo{font-size:32px}#enter{height:47px}#intro .badge{padding:4px 12px}}
+@media(max-height:530px) and (min-width:560px){
+ #intro{padding:8px}#intro .hero{grid-template-columns:34vw min(354px,56vw);column-gap:14px;row-gap:8px}
+ #intro img{grid-area:1/1/2/2;width:min(30vw,37dvh)}
+ #intro .logo{grid-area:2/1;font-size:clamp(22px,4vw,32px)}
+ #intro #badge{grid-area:3/1;font-size:12px}
+ #intro #nextFriend{grid-area:4/1;font-size:11px}
+ #intro .pads{grid-area:1/2;width:100%}
+ #enter{grid-area:2/2}#intro .row{grid-area:3/2}#offline{grid-area:4/2}
+}
 </style>
 <canvas></canvas><main><header><aside><svg viewBox="0 0 24 24" stroke="#8e521d" stroke-width="1.5" fill-rule="evenodd"><path fill="#ffce32" d="M6 3H2Q2 12 8 12L10 15V18H6V21H18V18H14V15L16 12Q22 12 22 3H18V2H6ZM6 5H4Q4 9 7 10ZM18 5H20Q20 9 17 10Z"/></svg>최고 <span id=best>0</span></aside><button id=closet aria-haspopup="dialog"><canvas class=icon width=16 height=18></canvas>캐릭터</button><button id=sound aria-label="소리 켜기 또는 끄기"><svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path id=waves fill=none stroke=currentColor stroke-width=2.5 d="M15 8Q20 12 15 16M18 4Q26 12 18 20"/></svg></button><button id=pause aria-label="일시 정지 및 도움말"><svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button></header>
 <div id=bar><div id=fill></div></div>
@@ -196,7 +224,10 @@ main[inert]{visibility:hidden}
 <div id=flash role=status hidden></div><h1>구름토끼 <b>점프!</b></h1><div id=score hidden>0</div>
 <div id=controls><div id=tip>키보드 ← 왼쪽 · → 오른쪽</div><button id=switch aria-label="터치 방식 변경"><svg viewBox="0 0 24 24"><path d="M2 7L8 1V5H21V9H8V13ZM22 17L16 23V19H3V15H16V11Z"/></svg>조작 변경</button></div>
 <nav aria-label="게임 조작"><button id=turn><svg viewBox="0 0 24 24"><path d="M11 2L1 10L11 18V13H14Q18 13 18 18V22H23V17Q23 8 15 8H11Z"/></svg>방향 전환</button><button id=go><svg viewBox="0 0 24 24"><path d="M2 12L12 2L22 12H16V22H8V12Z"/></svg>오르기</button></nav>
-<section hidden><article><h2></h2><p></p><div id=analysis hidden></div><button id=resume></button><button id=leave hidden>결과 보기</button></article></section></main>
+<section hidden><article><h2></h2><p></p><div class="pads" role="group" aria-label="터치 조작 선택"><div class="padTitle">터치 조작 선택</div><div class="choices">
+<button data-pad="arrows" type="button"><strong>좌우 이동</strong><span><i>← 왼쪽</i><i>오른쪽 →</i></span></button>
+<button data-pad="classic" type="button"><strong>방향 전환</strong><span><i>↶ 전환</i><i>↑ 오르기</i></span></button>
+</div><div class="padHelp" aria-live="polite"></div></div><div id=analysis hidden></div><button id=resume></button><button id=leave hidden>결과 보기</button></article></section></main>
 <dialog id=picker aria-labelledby=picktitle><header><h2 id=picktitle>함께 뛸 친구를 골라요</h2><button id=close aria-label="닫기">×</button></header><div id=groups><button aria-pressed="true">전체</button><button aria-pressed="false">사람</button><button aria-pressed="false">동물·로봇</button><button aria-pressed="false">신규 10</button></div><div id=sheet><div id=desc></div><button id=equip>선택</button><div id=progress></div><div id=meter><span></span></div></div><div id=roster></div></dialog>
 <dialog id=menu aria-labelledby=mtitle>
 <header><h2 id=mtitle></h2><button id=dismiss aria-label="닫기">✕</button></header>
@@ -215,7 +246,10 @@ main[inert]{visibility:hidden}
 <img src="./icon-512.png" alt="빨간 목도리를 두른 구름토끼">
 <div class=logo>구름토끼 <b>점프!</b></div>
 <div id=badge class=badge></div><div id=nextFriend></div>
-<button id=enter>게임 시작 ▶</button>
+<div class="pads" role="group" aria-label="터치 조작 선택"><div class="padTitle">터치 조작 선택</div><div class="choices">
+<button data-pad="arrows" type="button"><strong>좌우 이동</strong><span><i>← 왼쪽</i><i>오른쪽 →</i></span></button>
+<button data-pad="classic" type="button"><strong>방향 전환</strong><span><i>↶ 전환</i><i>↑ 오르기</i></span></button>
+</div><div class="padHelp" aria-live="polite"></div></div><button id=enter>게임 시작 ▶</button>
 <div class=row><button id=album>친구 도감</button><button id=install>앱 설치</button></div>
 <div id=offline role=status>오프라인 준비 중…</div>
 </div></div>
@@ -369,7 +403,7 @@ function reset(){
  n=0;time=1;dir=1;path=[0,1,0,-1,-2,-1,0,1,0,-1,-2,-1];extend();state='ready';cam=0;stamp=-1000;fx=[];$('#best').textContent=record;$('#score').textContent=0;$('#score').setAttribute('data-stars','★ '+(save.stars??save.total))}
 reset()
 function beep(f,d=.09){if(muted)return;try{audio??=new AudioContext();audio.resume();let a=audio.createOscillator(),v=audio.createGain();a.type='triangle';a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(f*1.4,audio.currentTime+d);v.gain.value=.17;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);a.connect(v).connect(audio.destination);a.start();a.stop(audio.currentTime+d)}catch{}}
-function dialog(title,body,label){$('#analysis').hidden=true;$('#leave').hidden=state!=='pause'||old!=='play';$('h2').textContent=title;$('p').innerHTML=body;$('#resume').textContent=label;panel.hidden=false}
+function dialog(title,body,label){$('article .pads').hidden=state!=='pause';$('#analysis').hidden=true;$('#leave').hidden=state!=='pause'||old!=='play';$('h2').textContent=title;$('p').innerHTML=body;$('#resume').textContent=label;panel.hidden=false}
 const mobile=!!(window.matchMedia?.('(pointer: coarse)').matches||window.matchMedia?.('(max-width: 600px)').matches)
 let direct=mobile
 try{const v=localStorage.bunnyControls;if(v==='arrows'||v==='classic')direct=v==='arrows'}catch{}
@@ -380,14 +414,26 @@ function paintControls(){
  $('#go').innerHTML=direct?'오른쪽'+arrow.replace('<svg ','<svg style="transform:scaleX(-1)" '):classic[1]
  $('#tip').textContent=direct?'계단이 있는 쪽을 누르세요':mobile?'두 버튼을 함께 누르면 2칸!':'키보드 ← 왼쪽 · → 오른쪽'
  $('#switch').setAttribute('aria-label',direct?'방향 전환·오르기 방식으로 변경':'왼쪽·오른쪽 방식으로 변경')
+ for(const button of document.querySelectorAll('[data-pad]')){
+  button.setAttribute('aria-pressed',String((button.dataset.pad==='arrows')===direct))
+ }
+ for(const tip of document.querySelectorAll('.padHelp')){
+  tip.textContent=direct?'계단이 있는 쪽을 누르세요.\n왼손은 왼쪽으로, 오른손은 오른쪽으로 한 칸!':'왼손은 반대쪽으로 돌아 한 칸,\n오른손은 바라보는 쪽으로 한 칸!'
+ }
 }
-paintControls()
-$('#switch').onclick=()=>{
- if(state!=='ready')return
- clearInputs();direct=!direct;paintControls();beep(570)
+function selectPad(arrows){
+ if(!['ready','pause'].includes(state))return
+ clearInputs();direct=arrows;paintControls();beep(570)
  try{localStorage.bunnyControls=direct?'arrows':'classic'}catch{}
 }
-function stop(){if(!['ready','play'].includes(state))return;clearInputs();old=state;state='pause';dialog('잠깐 쉬어요','키보드 · ← 왼쪽 계단 / → 오른쪽 계단<br>'+(direct?'터치 · 다음 계단이 있는 쪽을 누르세요.<br>첫 계단은 오른쪽이에요.':'오르기 · 보는 쪽으로 한 칸<br>방향 전환 · 반대로 돌아 한 칸<br>두 버튼을 함께 누르면 오르기 → 방향 전환')+'<br>시작 화면에서 조작을 바꿀 수 있어요.<br>'+comboLimit()+'초 안에 이어 뛰면 콤보가 쌓여요!','계속하기')}
+paintControls()
+for(const button of document.querySelectorAll('[data-pad]'))button.onclick=()=>selectPad(button.dataset.pad==='arrows')
+$('#switch').onclick=()=>selectPad(!direct)
+function stop(){
+ if(!['ready','play'].includes(state))return
+ clearInputs();old=state;state='pause'
+ dialog('잠깐 쉬어요','키보드 ← 왼쪽 / → 오른쪽<br>'+comboLimit()+'초 안에 이어 뛰면 콤보가 쌓여요!','계속하기')
+}
 function lose(reason){clearInputs();state='end';cause=reason;stamp=performance.now();beep(130,.32);setTimeout(()=>{dialog(cause,'','다시 도전');report()},440)}
 function hop(turn,direction){
 if(state==='ready'&&turn){stop();return}
@@ -417,7 +463,7 @@ function clearInputs(){
 function press(turn,t=performance.now()){
  if(!['ready','play'].includes(state))return
  const prev=queue.at(-1)
- if(prev&&!prev.direction&&!prev.paired&&prev.turn!==turn&&t-prev.t<=38){
+ if(held.size>=2&&prev&&!prev.direction&&!prev.paired&&prev.turn!==turn&&t-prev.t<=38){
   prev.turn=false;prev.paired=true;prev.due=t
   queue.push({turn:true,t,due:t,paired:true})
  }else queue.push({turn,t,due:t+38})
@@ -465,7 +511,7 @@ $('#sound').onclick=()=>{muted=!muted;$('#waves').setAttribute('d',muted?'M15 9L
 $('#pause').onclick=stop
 $('#resume').onclick=()=>{panel.hidden=true;if(state==='pause')state=old;else reset();last=performance.now()}
 document.onvisibilitychange=()=>{if(document.hidden&&state==='play')stop()}
-onkeydown=e=>{if(picker.open||menu.open||help.open)return;if(!intro.hidden){if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();enterGame()}return;}if(e.repeat)return;if(e.key==='Escape'){if(state==='pause')$('#resume').click();else stop();return}if(!panel.hidden){if(e.code==='Space'){e.preventDefault();$('#resume').click()}return}
+onkeydown=e=>{if(picker.open||menu.open||help.open)return;if(!intro.hidden){if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();enterGame()}return;}if(e.repeat)return;if(e.code==='Space'&&e.target?.matches?.('[data-pad]'))return;if(e.key==='Escape'){if(state==='pause')$('#resume').click();else stop();return}if(!panel.hidden){if(e.code==='Space'){e.preventDefault();$('#resume').click()}return}
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
   e.preventDefault()
   if(state==='ready'||state==='play')queue.push({direction:e.code==='ArrowLeft'?-1:1,due:performance.now()})
@@ -726,3 +772,4 @@ let x=path[n]*54;if(n&&!fall)x+=(path[n-1]-path[n])*54*(1-a)**2
 g.translate(x+dir*70*fall,-6-18*Math.sin(a*Math.PI)+fall*fall*500+(cam-n)*38);g.scale(dir,1);g.rotate(fall*2);g.scale(1,1+.025*Math.sin(t/190));const rows=friends[selected][2];sprite(rows,-32,-rows.length*4,4);g.restore();requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
+
