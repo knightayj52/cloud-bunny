@@ -1,4 +1,4 @@
-const prefix='cloud-bunny-shell-', version=prefix+'8.2',root=self.registration.scope
+const prefix='cloud-bunny-shell-', version=prefix+'8.3',root=self.registration.scope
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'].map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
