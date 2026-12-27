@@ -449,7 +449,7 @@ if(path[n]+dir!==path[n+1]){
 stats.combo=stats.elapsed-stats.prev<=comboLimit()?stats.combo+1:1
 stats.max=Math.max(stats.max,stats.combo);stats.prev=stats.elapsed;updateHud()
 
-from=cam;stamp=performance.now();n++;extend();advance();skill(dir!==prior);time=Math.min(1,time+(n%10===0?.44:.17));beep(n%10?390+45*(n%8):990)
+from=cam;stamp=performance.now();n++;extend();advance();skill(dir!==prior);time=Math.min(1,time+(n%10===0 ? .44 : .16));beep(n%10?390+45*(n%8):990)
 for(let i=0;i<10;i++)fx.push([path[n-1]*54,n-1,Math.random()*140-70,-Math.random()*130,0,trailColor(i)])
 $('#score').textContent=n;if(n>record){record=n;$('#best').textContent=n;save.best[keyFor()]=n;if(keyFor()==='standard')try{localStorage.bunnyBest=n}catch{}}persist()
 }
